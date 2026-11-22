@@ -63,12 +63,15 @@ case "${1:-}:$#" in
         ;;
     --name:3)
         install=$2 host=$3
-        compilers=("$install"/bin/*-gcc)
+        suffix=
+        if [[ $host = mingw_x86_64 ]]; then suffix=.exe; fi
+        compilers=("$install"/bin/*-gcc"$suffix")
         if [[ ${#compilers[@]} != 1 || ! -f ${compilers[0]} ]]; then
             echo "Expected exactly one installed *-gcc compiler" >&2
             exit 1
         fi
         target=${compilers[0]##*/}
+        target=${target%.exe}
         target=${target%-gcc}
         versions=$(awk -F= '
             /^CT_[A-Z0-9_]+=/ {

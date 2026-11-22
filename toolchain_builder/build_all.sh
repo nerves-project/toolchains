@@ -22,6 +22,7 @@ for config in "$ROOT"/configs/*.defconfig; do
     elif [[ $OS = Darwin ]]; then
         bash "$ROOT/build_native.sh" "$config"
     else
-        bash "$ROOT/build_with_docker.sh" "$config"
+        HOST_OS=linux HOST_ARCH=x86_64 bash "$ROOT/build_with_docker.sh" "$config"
+        HOST_OS=mingw HOST_ARCH=x86_64 bash "$ROOT/build_with_docker.sh" "$config"
     fi
 done
