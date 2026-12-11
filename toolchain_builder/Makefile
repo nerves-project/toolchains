@@ -44,9 +44,6 @@ o/ct-ng/.installed: Makefile scripts/apply-patches.sh patches/crosstool-ng $(wil
 	rm -rf o/tmp/ct-ng-source
 	touch $@
 
-build:
-	bash build_native.sh "$(TOOLCHAIN)"
-
 build-all:
 	bash build_all.sh
 

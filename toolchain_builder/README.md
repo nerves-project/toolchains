@@ -5,30 +5,31 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Nerves toolchain builder
 
-Native crosstool-NG recipes for Linux cross-compilers that run on Linux x86_64,
-Linux arm64, and macOS 15 or later (x86_64 and arm64). Windows hosts are future work.
-The output uses the existing Buildroot-compatible toolchain layout: a single
-top-level directory containing `bin/<target>-gcc`, companion tools, and a sysroot.
+This project builds GCC and its associatied tools and libraries for all of the
+devices and platforms that Nerves supports. While Nerves doesn't require use of
+these crosscompilers, using them lets you build on Mac, Linux, and Windows with
+identically configured toolchains.
 
-This directory is self-contained and can become a repository root without
-changing its commands. It has no Nerves or Mix package dependencies. Bash and awk
-provide build and archive helpers, and Python provides tests. Consumers need none of these
-helpers.
+Output from this project is a Buildroot-compatible toolchain. There's no Elixir
+or Nerves dependency. It can also be used outside of Buildroot.
 
 ## Prerequisites
 
-Install Git and Make plus the platform dependencies below. Python 3 is used by
-the test suite and build tools; Erlang and Elixir are not required.
+Building toolchains is only supported on macOS and x86_64 Linux machines.
+Windows toolchains are built on Linux. Linux ARM64 toolchains are built on
+Apple Silicon Macs.
 
-On Debian/Ubuntu:
+## x86_64 Linux
 
-```sh
-sudo apt install build-essential bison flex gperf libncurses-dev texinfo help2man \
-  libssl-dev gawk libtool-bin automake autoconf lzip unzip python3 wget curl \
-  ca-certificates xz-utils zstd openssl
-```
+Install Git, GNUMake and Docker.
 
-On macOS, use Homebrew:
+## Apple Silicon Mac
+
+Install [Tart](https://tart.run/quick-start/).
+
+## Intel Macs
+
+Toolchains are all built on the host. Install the following with Homebrew:
 
 ```sh
 brew install python3 gawk binutils xz zstd wget automake gnu-tar help2man \
@@ -36,133 +37,33 @@ brew install python3 gawk binutils xz zstd wget automake gnu-tar help2man \
 export PATH="$(brew --prefix gcc@16)/bin:$PATH"
 ```
 
-Builds need a case-sensitive filesystem on macOS; `build_native.sh` creates a disk image.
-The packaged headers retain the existing workaround that removes case-conflicting
-netfilter headers so that toolchains can be extracted on case-insensitive hosts.
-
 ## Building
 
-Run these commands from this directory, whether it is nested or a repository root:
+Builds can take a very long time.
+
+To see all targets, run:
 
 ```sh
 make list
-bash build_native.sh armv7-nerves-linux-gnueabihf--gcc15
 ```
 
-Builds resolve the config with the pinned, locally patched crosstool-NG and
-reject changes to explicit target settings, even when `savedefconfig` omits
-them as defaults. `make ctng` builds and installs crosstool-NG under `o/ct-ng/`;
-`build_native.sh` runs this automatically. Make rebuilds it when the Makefile, patch
-script, or patches change. Build temporary files stay under `o/tmp/`.
-Downloaded sources are the sole exception to keeping build files under `o/`:
-they are cached in `~/.nerves/dl/`.
+To build everything, run:
 
-The argument to `build_native.sh` is a filename from `configs/` without `.defconfig`.
-Work goes in `o/<config>`; release pairs go in `o/artifacts/`. Optional second
-and third arguments override the work and output directories. After compilation,
-packaging derives its release filename from the installed compiler's target,
-`ct-ng.config`, the builder's `VERSION`, and the host argument. Existing archives
-or checksums are never replaced. Builds skip an existing archive/checksum pair for
-the same target, GCC track, host, and release after verifying its checksum.
-On macOS, the build drive is unmounted
-and its backing `.dmg` removed on exit, including failure, unless `DEBUG` is set.
-The detailed crosstool-NG log is saved to `o/logs/<config>.log` before cleanup,
+```sh
+make build-all
+```
+
+To build one toolchain at a time, run `./build_with_docker.sh` or
+`./build_with_tart.sh` or `build_native.sh` and pass the target (`linux`,
+`macos`, or `windows` and one of the toolchain names from `make list`.
+
+Output will be in `o/<config>` and a tarball with checksum will be put in the
+current directory.
+
+To debug a build, `export DEBUG=1` and then run the script.
 on both successful and failed builds.
 
-`bash build_all.sh` builds every config sequentially. On Apple Silicon macOS,
-it uses Tart for both macOS (`darwin_arm`) and Linux (`linux_aarch64`) builds.
-On x86_64 macOS, it uses `build_native.sh`. On x86_64 Linux, it uses Docker
-for both `linux_x86_64` and Windows-hosted Canadian `mingw_x86_64` builds
-of every config. Windows hosts are not included in macOS batch builds.
-Other hosts are rejected. It stops on the first
-failure and does not publish remotely.
-Builds are expensive; build one when testing.
-
-### Building in Tart
-
-On an Apple Silicon Mac with [Tart](https://tart.run/quick-start/) and GNU
-coreutils installed:
-
-```sh
-bash build_with_tart.sh macos armv7-nerves-linux-gnueabihf--gcc16
-bash build_with_tart.sh linux armv7-nerves-linux-gnueabihf--gcc16
-```
-
-`macos` selects `ghcr.io/cirruslabs/macos-sequoia-base:latest`; `linux` selects
-`ghcr.io/cirruslabs/ubuntu:22.04`. The image mapping is at the top of
-`build_with_tart.sh`. The wrapper installs build prerequisites automatically, copies
-the current source (including uncommitted changes) into the guest's native
-filesystem, and runs `build_native.sh`. Builds run as the image's `admin` user.
-
-The guest uses 4 CPUs, 12 GiB RAM and a 100 GB virtual disk. It is stopped and
-deleted on exit; prerequisites and guest-local build/source caches are not
-retained. VM image downloads share the smoke-test cache under
-`o/tart-tests/tart/`. Build logs, the source snapshot and incoming artifacts
-remain under `o/tart-builds/run-*/`.
-The full crosstool-NG log is copied to that run directory as `ct-ng.log`
-before the VM is stopped, including on build failure when the log is available.
-
-Successful archive/checksum pairs are verified and published to the host's
-`o/artifacts/` without replacing existing files. As with `build_native.sh`, an existing
-matching pair is verified and skipped; move it aside or change the release
-version to rebuild it. macOS guests produce `darwin_arm` artifacts; Linux
-guests produce `linux_aarch64` artifacts.
-
-Use Sequoia with its older SDK to build macOS distributions for Sequoia and
-newer hosts, then run `scripts/test-tart.sh` to check compatibility.
-
-### Building in Docker
-
-With Docker and GNU coreutils installed:
-
-```sh
-bash build_with_docker.sh armv7-nerves-linux-gnueabihf--gcc16
-```
-
-This normally builds `linux_x86_64` toolchains. The Ubuntu 22.04 image and local
-builder image tag are listed at the top of `build_with_docker.sh`. Docker
-installs and caches the build prerequisites in that image; Erlang and Elixir
-are not required.
-
-The wrapper snapshots the current build inputs, mounts them read-only, and
-runs `build_native.sh` as a non-root `builder` user on the container's native
-filesystem. Successful archive/checksum pairs are verified and published to
-`o/artifacts/` without overwriting existing files. Existing matching pairs
-are verified and skipped, just like native and Tart builds.
-
-Build logs, source snapshots and incoming artifacts remain under
-`o/docker-builds/run-*/`. The build container is removed on exit, including
-failure; its build files and source-download cache are not retained. Docker
-retains the cached builder image.
-
-The wrapper requests `linux/amd64`, so native x86_64 Linux is recommended.
-Other Docker hosts require working amd64 emulation, which can make compiler
-builds significantly slower. Containers use the Docker host's kernel.
-
-For a Windows-hosted AArch64 Linux/glibc GCC 16 toolchain:
-
-```sh
-HOST_OS=mingw bash build_with_docker.sh aarch64-nerves-linux-gnu--gcc16
-```
-
-This Canadian cross builds on x86_64 Linux for an x86_64 MinGW-w64 host and
-an AArch64 Linux target. Any target config can use the
-`defaults/mingw_x86_64_defconfig` host fragment, which selects Canadian builds
-and the `x86_64-w64-mingw32` host. Its separate cached image installs the POSIX-thread
-MinGW-w64 C/C++ compilers. Host executables are linked statically, and
-archives use the `mingw_x86_64` label. Packaging copies symbolic and hard
-links as regular files so extraction does not require Windows symlink privileges.
-The existing Linux and Tart validation runners do not execute Windows binaries.
-
-Flat configs are named `<target>--<track>.defconfig`. The initial `gcc15` track
-uses GCC 15.3.0 and Linux 6.1.175 headers. A newer GCC 16.2 track is planned.
-Both tracks should receive current stable libc releases rather than freezing
-libc with the compiler: currently glibc 2.43 or musl 1.2.6. glibc's minimum
-runtime kernel is explicitly 6.1.0, independent of the headers' patch level.
-
-Keep both the Kconfig selector and resolved version in each config, including
-defaults. Pin crosstool-NG with `CTNG_TAG` in the Makefile. Host fragments live in
-`defaults/` and must not select target component versions.
+## Editing configurations
 
 To edit a config interactively:
 
@@ -179,8 +80,7 @@ Merge the relevant changes back into `configs/`, retaining explicit versions.
 ## Releases and downloads
 
 `VERSION` is the published recipe's calendar version, `YYYY.MM.N`: year, month,
-and release number within that month. For example, `2026.11.1` maps to the
-immutable source tag `v2026.11.1`. It is independent of GCC and integration
+and release number within that month. It is independent of GCC and integration
 package versions. Build-input changes and replacement distributions require a
 new release, even if the visible component versions stay the same.
 
@@ -362,7 +262,3 @@ Archives retain `ct-ng.config`, `ct-ng.defconfig`, and `share/toolchain-builder/
 with the recipe files. Keep upstream source archives
 and their verification data available for rebuilding and corresponding-source
 distribution; a recipe snapshot alone does not replace those sources.
-
-The `.github/workflows/` files are ready to move with this directory. While
-nested, copies at the parent repository's workflow root select this directory;
-GitHub only discovers workflows at a repository's root `.github/workflows/`.
