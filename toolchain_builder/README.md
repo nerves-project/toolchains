@@ -13,6 +13,10 @@ identically configured toolchains.
 Output from this project is a Buildroot-compatible toolchain. There's no Elixir
 or Nerves dependency. It can also be used outside of Buildroot.
 
+This code originates from
+[toolchains](https://github.com/nerves-project/toolchains). See that project for
+earlier history.
+
 ## Prerequisites
 
 Building toolchains is only supported on macOS and x86_64 Linux machines.
