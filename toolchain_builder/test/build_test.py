@@ -245,10 +245,15 @@ printf '%s\\n' "$TARGET_TUPLE" "$INSTALL_DIR"
             marker.write_text("build data")
             env = dict(os.environ, HOST_OS="linux", HOST_ARCH="x86_64")
             command = ["bash", str(root / "build_native.sh"), f"{target}--gcc15"]
-            result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("Skipping", result.stdout)
-            self.assertEqual(marker.read_text(), "build data")
+            for host in (None, "macos", "linux", "windows"):
+                args = [f"{target}--gcc15"] if host is None else [host, f"{target}--gcc15"]
+                with self.subTest(args=args):
+                    result = subprocess.run(
+                        command[:2] + args, env=env, capture_output=True, text=True, timeout=15,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("Skipping", result.stdout)
+                    self.assertEqual(marker.read_text(), "build data")
             archive.write_bytes(b"corrupt")
             result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
             self.assertNotEqual(result.returncode, 0)
@@ -284,8 +289,6 @@ class BuildAllTest(unittest.TestCase):
             ("native", "build_native.sh"),
         ):
             label = f"{kind} $*"
-            if kind == "docker":
-                label = 'docker ${HOST_OS}_${HOST_ARCH} $*'
             (self.root / script).write_text(
                 f'printf "%s\\n" "{label}" >> "$BUILD_ALL_TEST_LOG"\n'
                 'exit "${BUILD_ALL_TEST_STATUS:-0}"\n'
@@ -306,7 +309,7 @@ class BuildAllTest(unittest.TestCase):
         for os_name, arch, commands in (
             ("Darwin", "arm64", ["tart macos", "tart linux"]),
             ("Darwin", "x86_64", ["native"]),
-            ("Linux", "x86_64", ["docker linux_x86_64", "docker mingw_x86_64"]),
+            ("Linux", "x86_64", ["docker linux", "docker windows"]),
         ):
             with self.subTest(os=os_name, arch=arch):
                 result = self.run_script(os_name, arch)
@@ -319,14 +322,14 @@ class BuildAllTest(unittest.TestCase):
 
     def test_canadian_build_failure_stops_remaining_linux_builds(self):
         (self.root / "build_with_docker.sh").write_text(
-            'printf "%s\\n" "docker ${HOST_OS}_${HOST_ARCH} $*" >> "$BUILD_ALL_TEST_LOG"\n'
-            'if [[ $HOST_OS = mingw ]]; then exit 23; fi\n'
+            'printf "%s\\n" "docker $*" >> "$BUILD_ALL_TEST_LOG"\n'
+            'if [[ $1 = windows ]]; then exit 23; fi\n'
         )
         result = self.run_script("Linux", "x86_64")
         self.assertEqual(result.returncode, 23, result.stderr)
         self.assertEqual(
             self.log.read_text().splitlines(),
-            [f"docker {host} {self.configs[0]}" for host in ("linux_x86_64", "mingw_x86_64")],
+            [f"docker {host} {self.configs[0]}" for host in ("linux", "windows")],
         )
 
     def test_rejects_unsupported_hosts_without_building(self):

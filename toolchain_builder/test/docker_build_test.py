@@ -66,9 +66,9 @@ if args[0] == "cp":
         Path(str(archive) + ".sha256").write_text(f"{digest}  {name}\n")
         return archive
 
-    def run_script(self, config=CONFIG, **env):
+    def run_script(self, config=CONFIG, host="linux", **env):
         return subprocess.run(
-            ["/bin/bash", str(self.root / "build_with_docker.sh"), config],
+            ["/bin/bash", str(self.root / "build_with_docker.sh"), host, config],
             env=dict(self.env, **env), capture_output=True, text=True, timeout=30,
         )
 
@@ -116,7 +116,7 @@ if args[0] == "cp":
 
     def test_canadian_build_exports_windows_pair_and_skips_completed_build(self):
         archive = self.archive("mingw_x86_64", "aarch64-nerves-linux-gnu")
-        result = self.run_script(WINDOWS_CONFIG, HOST_OS="mingw")
+        result = self.run_script(WINDOWS_CONFIG, host="windows")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         build = self.calls("build")[0]
         self.assertEqual(
@@ -131,14 +131,14 @@ if args[0] == "cp":
         self.assert_guest_host(run[-3:])
         self.assertEqual((self.root / "o/artifacts" / archive.name).read_bytes(), b"compiler")
         calls = self.log.read_text()
-        result = self.run_script(WINDOWS_CONFIG, HOST_OS="mingw")
+        result = self.run_script(WINDOWS_CONFIG, host="windows")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Skipping", result.stdout)
         self.assertEqual(self.log.read_text(), calls)
 
     def test_canadian_build_rejects_linux_host_archive(self):
         self.archive("linux_x86_64", "aarch64-nerves-linux-gnu")
-        result = self.run_script(WINDOWS_CONFIG, HOST_OS="mingw")
+        result = self.run_script(WINDOWS_CONFIG, host="windows")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Expected one mingw_x86_64 archive", result.stderr)
         self.assertEqual(list((self.root / "o/artifacts").iterdir()), [])
@@ -170,17 +170,28 @@ tar() { cat >/dev/null; }
         for path in self.output.iterdir():
             path.unlink()
         self.archive("mingw_x86_64")
-        result = self.run_script(HOST_OS="mingw")
+        result = self.run_script(host="windows")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(len(list((self.root / "o/artifacts").glob("*.tar.xz"))), 2)
         self.assertEqual(len(self.calls("run")), 2)
 
     def test_rejects_unsupported_hosts_without_docker(self):
-        for host, arch in (("darwin", "x86_64"), ("mingw", "aarch64"), ("linux", "aarch64")):
+        for host, arch in (("macos", "x86_64"), ("windows", "aarch64"), ("linux", "aarch64")):
             with self.subTest(host=host, arch=arch):
-                result = self.run_script(HOST_OS=host, HOST_ARCH=arch)
+                result = self.run_script(host=host, HOST_ARCH=arch)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("Unsupported Docker toolchain host", result.stderr)
+                self.assertFalse(self.log.exists())
+
+    def test_requires_host_and_config(self):
+        for args in ([], [CONFIG], ["linux", CONFIG, "extra"], ["unknown", CONFIG]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    ["/bin/bash", str(self.root / "build_with_docker.sh"), *args],
+                    env=self.env, capture_output=True, text=True, timeout=15,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Usage:", result.stderr)
                 self.assertFalse(self.log.exists())
 
     def test_export_rejects_bad_checksum_wrong_host_and_missing_archives(self):

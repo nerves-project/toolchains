@@ -13,18 +13,22 @@ WORKSPACE=/tmp/nerves-toolchain-builder
 
 usage()
 {
-    echo "Usage: bash build_with_docker.sh <config>"
-    echo "Set HOST_OS=mingw for an x86_64 Windows-hosted Canadian build."
+    echo "Usage: bash build_with_docker.sh <linux|windows> <config>"
 }
 
 if [[ ${1:-} = --help || ${1:-} = -h ]]; then usage; exit 0; fi
-if [[ $# != 1 ]]; then usage >&2; exit 1; fi
-CONFIG=$1
+if [[ $# != 2 ]]; then usage >&2; exit 1; fi
+case "$1" in
+    linux) HOST_OS=linux ;;
+    windows) HOST_OS=mingw ;;
+    macos) HOST_OS=darwin ;;
+    *) usage >&2; exit 1 ;;
+esac
+CONFIG=$2
 if [[ ! $CONFIG =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ || ! -f "$ROOT/configs/$CONFIG.defconfig" ]]; then
     echo "Unknown toolchain config: $CONFIG" >&2
     exit 1
 fi
-HOST_OS=${HOST_OS:-linux}
 HOST_ARCH=${HOST_ARCH:-x86_64}
 HOST=${HOST_OS}_${HOST_ARCH}
 case "$HOST" in

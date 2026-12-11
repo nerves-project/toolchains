@@ -5,6 +5,7 @@
 # Example
 #
 # build_native.sh <config name> [work directory] [output directory]
+# build_native.sh <ignored host OS> <config name>
 
 set -eo pipefail
 
@@ -50,6 +51,7 @@ cleanup_build_drive()
 trap cleanup EXIT
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+if [[ $# = 2 ]]; then shift; fi
 TOOLCHAIN_NAME=${1:-}
 
 if [[ ! -f "$SCRIPT_DIR/configs/$TOOLCHAIN_NAME.defconfig" ]]; then
