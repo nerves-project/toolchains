@@ -1,5 +1,10 @@
 # Toolchain Releases
 
+## v15.3.2
+
+Use prebuilt GCC 15.3.0 toolchains from `toolchain_builder` release `2026.12.0`.
+The packages include archive SHA256 sums and retain the Nerves v1 filename format.
+
 ## v15.3.1
 
 This release only affects toolchain metadata. It has the same GCC versions as

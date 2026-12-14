@@ -1,0 +1,52 @@
+name: Release Toolchains
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Create the GitHub release and attach its archives.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          elixir-version: '1.19'
+          otp-version: '28'
+      - name: Download and verify release archives
+        run: bash download_artifacts.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: elixir publish_release.exs "$GITHUB_REF_NAME"
+
+  publish_hex:
+    name: Publish Hex packages
+    needs: release
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # Authenticate to Hex using Workload Identity.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          elixir-version: '1.19'
+          otp-version: '28'
+      - run: mix local.hex --force
+      - name: Publish Hex packages
+        run: make push-hex

@@ -1,114 +1,42 @@
 # Nerves Toolchains
 
-This is an umbrella project for all of the Nerves toolchains. Toolchains include
-a compiler, C library and some tools for building native code on Nerves devices.
-Nerves manages its own cross-compilers so that the exact same versions of GCC
-are used on macOS, Linux and all of their variations.
+This repository generates the architecture-specific Hex packages used by Nerves
+projects. The compilers are built and published separately by
+[nerves-project/toolchain_builder](https://github.com/nerves-project/toolchain_builder).
+This repository publishes the same archive bytes under the filenames that Nerves
+v1 expects. Find the renamed archives in [GitHub Releases](https://github.com/nerves-project/toolchains/releases).
 
-Each toolchain is built using Crosstool-NG and packaged up as an Elixir package.
-Since the toolchain packages are so similar, the Elixir packages are generated
-from a template rather than maintained elsewhere.
+## Generate and check the Hex packages
 
-See the GitHub `Releases` tab to download the toolchain. The naming for
-toolchains is:
+Use Elixir 1.18 or later to run `make generate`. For each package,
+`toolchain_config.exs` selects an exact target tuple (architecture, C library,
+and ABI), GCC version, and builder release from the full `toolchains.json`.
+Generation runs offline and writes a package and `checksums.exs` for each
+target. Run `make check` to check formatting, compile the packages, and build
+their docs and Hex archives.
 
-    nerves-toolchain-<gcc tuple>-<host OS>-<host architecture>-<version>.tar.xz
+## Prepare a release
 
-The `gcc tuple` is a standard way of describing a target. The most important parts
-are the architecture (e.g., `arm`) and the C Library and ABI (e.g.,
-`gnueabihf`). You will receive an error from Nerves if you mix toolchains. The
-easy way to decide which toolchain you need is the following:
+1. Copy the full `toolchains.json` from the builder and update the package
+   selections in `toolchain_config.exs`. The packages currently select GCC
+   15.3.0 from builder release `2026.12.0`.
+2. Update the root `VERSION` and `CHANGELOG.md`. Use a new Hex package version
+   whenever an archive changes. Generation embeds the version in `mix.exs`.
+   The short fingerprint in the legacy filenames comes from `TOOLCHAIN_SOURCE`,
+   which records the upstream archive prefix without the host suffix.
+3. Run `make check` and `bash download_artifacts.sh` (or `make artifacts`).
+   The download script verifies archives against each package's `checksums.exs`
+   and saves them in the generated package directories. Non-release CI runs
+   both checks without publishing anything.
+4. Push a tag matching `VERSION` with a `v` prefix. Release CI runs the same
+   download script, then `elixir publish_release.exs` to create the GitHub
+   release with the matching changelog notes and attach all verified archives.
+   After the GitHub release succeeds, CI runs the package checks and publishes
+   the Hex packages and docs using
+   [Hex Workload Identity](https://hex.pm/docs/workload-identity).
 
-  * Raspberry Pi Model A+, B, or B+ - `armv6-nerves-linux-gnueabihf`
-  * Raspberry Pi 2, BBB, and most other ARM boards - `armv7-nerves-linux-gnueabihf`
+To prepare just one package, pass its target tuple to `download_artifacts.sh`.
 
-The `host OS` and `host architecture` describe your system. If you're running on
-a Mac, this is `Darwin-x86_64` or `Darwin-arm64`.
-
-When in doubt, use the glibc library toolchains. Almost all code works with the
-glibc C library. If you desire the smallest possible target binaries, the musl
-toolchain is the way to go.
-
-## Installation
-
-On Linux, install the following packages:
-
-```sh
-sudo apt install build-essential bison flex gperf libncurses5-dev texinfo help2man libssl-dev gawk libtool-bin automake lzip unzip python3 wget curl ca-certificates
-```
-
-On macOS, install the following packages:
-
-```sh
-brew update
-brew install gawk binutils xz wget automake gnu-tar help2man bash make ncurses libtool autoconf gnu-sed mpfr gmp gcc bison lzip python3 grep coreutils texinfo
-```
-
-## Building
-
-Builds can take a very long time especially when building all toolchains.
-
-First generate the toolchain projects:
-
-```sh
-make clean
-make
-```
-
-The code that generates the projects doesn't delete old files since that's
-sometimes convenient. It's safest to run `make clean` first if you're unsure.
-
-Then build one:
-
-```sh
-./build_one.sh nerves_toolchain_arm_nerves_linux_gnueabihf
-```
-
-This will build the toolchain in the `o/<package>` directory. If you want to
-modify the configuration, you can do it via Crosstool-ng's menuconfig:
-
-```sh
-<CTRL-C> out of a running build or "killall make", etc.
-
-$ cd o/<package>/build
-$ ../usr/bin/ct-ng menuconfig
-
-# make modifications
-
-$ ../usr/bin/ct-ng savedefconfig
-
-# merge defconfig changes over to
-# nerves_toolchain_arm_nerves_linux_gnueabihf/defconfig or whatever you're
-# building. Some configuration options are platform-specific and should be put
-# in nerves_toolchain_ctng/defaults/<platform>
-```
-
-## Toolchain configuration notes
-
-### Hard float vs. soft float
-
-When possible hard float ABI (`eabihf`) toolchains are preferred. This appears to be
-the prevaling preference for ARM toolchains, so in the offchance that we need to
-run code from a binary blob, this provides the best chance of success. For ARM
-processors that don't have hardware floating point instructions, use the `eabi`
-versions of the ARM toolchain.
-
-### Case insensitive filesystems
-
-By default, the filesystems used on OSX are case insensitive. To get around
-this, we create a case-sensitive filesystem and build the cross-compilers in it.
-The build products also require a case-sensitive filesystem IF the user wants to
-use the Linux netfilter module. This is currently not a common use case for
-Nerves so the header file conflicts are removed in the OSX tarball version. See
-`build.sh` for details.
-
-### 64-bit ARM Builds
-
-It's possible to create cross-compilers for 64-bit ARM machines (aarch64) by
-building the toolchains on a 64-bit ARM machine. Canadian cross builds don't
-seem to work. Build as you would on an x86_64 Linux machine.
-
-NOTE: "`aarch64` for Darwin" is called `arm64`. They're slightly different. See
-the [gcc arm64
-port](https://github.com/fxcoudert/gcc/tree/gcc-11.2.0-arm#introduction).
-
+The current package selections include Linux x86-64, Linux arm64, Apple Silicon macOS,
+and MinGW x86-64 (published as `win_x86_64` for Nerves v1). It does not contain
+Intel macOS or 32-bit ARM Linux archives.

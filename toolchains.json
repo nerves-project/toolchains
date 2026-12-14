@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "source": "s3://dl.nerves-project.org/toolchains/",
+  "base_url": "https://dl.nerves-project.org/toolchains/",
+  "toolchains": [
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 94008644,
+      "sha256": "b97071c92718be621df6aca58c997f654d876ab6b1ac69cb2e2177e3aea625eb"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 95069332,
+      "sha256": "7343d03ad69b9a135e977dada3aac74850189e33002593cb1d942bbee84d5923"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 103934408,
+      "sha256": "96221266705a70949a4f6b069bd97bd72cf0f78fe1c59b17582994cd4fb5d682"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 174197044,
+      "sha256": "3ce23c2b0e09240f753c5639e78bd28acd9b687519c7fa91a13772bb6122cdad"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 102313172,
+      "sha256": "010d51774f179ab711b223bd78854d292a89d1d7ead66c0705dded93b6d88ef8"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 104627084,
+      "sha256": "3675e3ef412801d2fad76dbfc97c6c339b12b5935413356f574ba9cfe7901355"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 114926136,
+      "sha256": "abc94557ef3b0a64683c5bb8c3329d439946782861afc7f394896cf015e976f1"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 188027980,
+      "sha256": "313d8c260b7f9619e1f5200bf19e7c7b8c33cf45150ea6480f0452cb603b745f"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 106056152,
+      "sha256": "15d13e63d6009b9291268bc69cab7ce709acb7700741dad60c1a7a4b93fb8aa7"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 108843308,
+      "sha256": "f9050ee43a5211d882db684a4db2086931acbb99afdf550811454c12a523b401"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 118201804,
+      "sha256": "ec721b78c819f052f085f3be2f9827d27ac7cba8713f141d01d96ba0f1783842"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 195758632,
+      "sha256": "9a3f3fe1684bb12bd6d8e6d4b8a2a2f02e3e1e6e36662915a80a1c9de18d9043"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 64291540,
+      "sha256": "91c76cbd0424946b191eec847590ee947eed69c0e5d5acedf0c26b73a9c34360"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 71416172,
+      "sha256": "74b9e7d8d2dd244b1e6457a9b8fa5fac147ee1253b48e32e81bebf81b17d47fe"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 76494600,
+      "sha256": "9756b9fed072683c7584e43bde1564689e57dc421dd6b1665eb2f8e4566e1d47"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 131019460,
+      "sha256": "dc8da3558f220b029ca5fcdb33e69159a1aaf573e174af22edfa58b8f581ba27"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 73254780,
+      "sha256": "5ffad89eb0b1e34c84aa0bff344b32678e6ff97173a0ebc649d8b8ee536252f9"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 80474804,
+      "sha256": "41d643c2443bc2f927490a13bca02b0c1b5f28ee45167cffb2037e245e11a71b"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 88594796,
+      "sha256": "0b4c998e9d5ceca9302acdd01f9cdd57058d7a5e43df63ae01ded637ceef6b74"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 146648176,
+      "sha256": "8c85f366747a9f34a4c8cc44ed3410da535637eb39ac1a6fdbdb511910c1bac4"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 76347760,
+      "sha256": "81a134f34eef3261d5071530fd366a6791874f4c7278f33bdcf2b1a8534b47df"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 84737752,
+      "sha256": "24f4aa3d94d53590ad5209b9ddedaa90cd2e7ea9f0bda79f63ae4065b3a1aabb"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 91374940,
+      "sha256": "a2820beb5b8e41b42c37ba5736ff80645254755ab26a610700000cc6e3a19acf"
+    },
+    {
+      "key": "toolchains/aarch64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 154116480,
+      "sha256": "15daba791eb5f99a78cf4c4a9e6a26a929d3d3c5ab8937103cb421d94c6bc911"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 62974960,
+      "sha256": "befcc8f607e2f5dc1d9ba835d12d0d9ddd75213a54abb476362e50fee5f4067e"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 70408216,
+      "sha256": "8a4c425c7fba7406c1fc5d207f2378c7cb1650e81916787c5476f64702bce803"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 79049312,
+      "sha256": "6240e55283666f89ae42720f84a2de48111e9f79ff403804869f5eca2ed211c0"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 107578756,
+      "sha256": "b69046fee1f118492f5580c108b596d13934696cc98b48f8b1aaecb07532b5c4"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 69479524,
+      "sha256": "0ccdd8d0f2e9742fcdd204c201012fe62882f781b0ca21d4a79fd0543beb2fda"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 77862864,
+      "sha256": "1b7bfc50bf13bc0c5d7fbb1dc7ba5502aeff1f07379ac9db04a0cb8fa97a37df"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 87093884,
+      "sha256": "5f4a4b45e9a524539dc326abdb15f66a53da5813d812e743a8c1a23744b5c1d4"
+    },
+    {
+      "key": "toolchains/armv5-nerves-linux-musleabi--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 115874652,
+      "sha256": "49e062ff1d4a7e39655486ef02110f859bd9ce2e1b26dd0a7a3fc58c7c4d2420"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 83889344,
+      "sha256": "8eb3045c1753c25ed974e3f5f9f6cc7feab893d13384c14dff199e898240ac96"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 88148228,
+      "sha256": "7b47c4820c96367db67157be0eeb9974b9c68b3d0853cbdca881b71084f00b38"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 95105660,
+      "sha256": "4be3e10d5a01c13fe36708fa1dd1ae1376b52ff7ddaa897a94c1ffe27d6b911c"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 126244344,
+      "sha256": "6128b317c87f096ae87fbb2780e253abd2f35201e1ef32277901f5d6b70bd751"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 89703576,
+      "sha256": "5484e608b598a88962db796dfda88a7552fc6ab2f87c2cb6e7d768136b7e876e"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 95980608,
+      "sha256": "7528613e3520cff52c5c8976f965f6c3bd95b8c0de868431cccd1c51e7a48839"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 104292796,
+      "sha256": "583ded249adc41f1ccc1b39180c2092755432477642aa6713623560e85619259"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 139032212,
+      "sha256": "9d339501935d4519c401b989fc52a772bd42bb6c787bafa305ad0d0860d659bc"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 93722060,
+      "sha256": "e6c1fadd410f545701ed4461714423a69ac0d102f0ae48955a254b6eb7237673"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 98748200,
+      "sha256": "0ea756aebf5cc2d9ef2ea387f9d05eedef5a6f1056905a933f6d8db02eb52489"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 106454212,
+      "sha256": "1ecce3cf5e0bc9f30b83d25d8f94d17f0b0898457a512b29b8af858dbc98ae28"
+    },
+    {
+      "key": "toolchains/armv6-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 141255600,
+      "sha256": "19e56ee2181394540924e264830073a6bab8faeef60034c66649b25b7192b410"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 83861284,
+      "sha256": "55444543f5f16c07cb0467d4d8b83804ed6294d0d39ac8ea1930cf13cfc2280c"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 87966664,
+      "sha256": "650384bd79f1fe20d4a4936a9c776c43df12bb490cfc5cd8faf711a4a98ee8d5"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 95104776,
+      "sha256": "940356f19f0d5c525b768e0390f5294d8347ee5406d0f487160ae037045a43e6"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 126815640,
+      "sha256": "f6f1da3a3aa7ff3515588bdac3cceffed6b4f101269d1a2e1ea804e85fb7c396"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 89668324,
+      "sha256": "f98df3250aabd9363dd9dcf5e680f8c8fd5d9c355fcd0fed664ab98573601981"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 95972248,
+      "sha256": "735a18e6af14ac498ae8d8603c990a26cad7d5e81d28e3edfa5cc432f4c836e2"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 103939596,
+      "sha256": "1b420a38bdb6da2cec51d661e1a469a0edc1e9136709692c6ddb77701ecfa57f"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 137932448,
+      "sha256": "c68160f6601c73716a3b6360faf16cbad6b340e5f2bec6d70b6aaa3ff0d23d95"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 93770828,
+      "sha256": "25e1ecd61152663afaaff77cb06ede2c91f6c148ca173932ff8701a6ecccf951"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 98693452,
+      "sha256": "7dd4a057d9989a51e11c1dbc613d1d3dfc186324b580d1e8a9adcd5eb896b569"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 106399728,
+      "sha256": "6d38f86f7aeb00e5df5eaeffde1f379eda7b6f404fe6ad19a8f5c9cafbb66c9a"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-gnueabihf--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 140533712,
+      "sha256": "b83c954624166d5987147ae9232f108b5cb54eb114a251860dfb2ea241e4591e"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 62748412,
+      "sha256": "2fbb2a75da0e6ecff3fd024c4d7bae13778ae03d2d8936cd9c2dd939c70459de"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 70264968,
+      "sha256": "1be610002f15d946b34078b1f03f29e78121cc846fd44c291cefc977ef4d9685"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 78480644,
+      "sha256": "b83197f82a03d28007ae97f25ba5e793becb13f8be319a37c82f7a29ceb723c6"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 105954608,
+      "sha256": "33f547d946414d41d30e71c8ff05f43b034571faa4c907571eb3dbb505c950a8"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 69094788,
+      "sha256": "d5793ec7dc1c4e0142288ad2c4c090010dc7fa495bc0874565262a7fa31de20e"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 77251484,
+      "sha256": "6174fddbc960235fc5fc2c70f2704c6cffd523e13d95516d47c4aa2a64ce71c7"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 86473016,
+      "sha256": "bc2729bf12e0d84341827db9ea5ab45d6ce7c63288f537abacf99c62c7f58c8f"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 114783396,
+      "sha256": "646d1e046a027e3c206740aa01053f9b985e64abb3695bd6f58a8dd509ff7c6e"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 71339916,
+      "sha256": "4e7f3dd9567d0b16be44eb23c67e20e23a4ecc601df4e582e265b985ad9cca76"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 80119500,
+      "sha256": "af59938af6c27ed8ee7d7b5a9ead2409f20350f8eabf3bce6da4e19bff948058"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 89694892,
+      "sha256": "6cdf8bb40e965b15573e74a105b05e45e8a57d0fd8f284535534dbecd1b34dbe"
+    },
+    {
+      "key": "toolchains/armv7-nerves-linux-musleabihf--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 122831576,
+      "sha256": "c66544aacd0bfa9a9897afdf13c62e27f7c40864e1675519288974c36742c3e8"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 100434148,
+      "sha256": "89cf20086c6deffd4e8787d1d2a1b7eca41767c429a95fabbc13b3db20352d70"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 105036368,
+      "sha256": "66b805c55ad063c7d9332dcf05c54fbcfe85846a8833b4ffa9ddd78e941445f7"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 112234060,
+      "sha256": "0290b61252e32d5cbf60aa03efd5923206c0013f37641558e64ce6210054839c"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 150059736,
+      "sha256": "10464897e13747a9a178329c4a2be42c7acade3c6c2e337138f0f06e8cbeb1b5"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 109498260,
+      "sha256": "e6507109963534efb6a2b4c4f71e83b516f19492388b5e38f3444213fae17f96"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 115321556,
+      "sha256": "7971fba7374d0055edcc663d4f5fba08919cbab7fb5f348b73f04e37e4c33cef"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 121708116,
+      "sha256": "894520c3a7c9099325e6ae6ac946f1a8c5f6e5a74e483ea8d4343c92f7f138ed"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 162325076,
+      "sha256": "c1232897607874eb4759278e58cc8b22107ec02ef6a13d4c37cdab981c1f7585"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 112680172,
+      "sha256": "0fa193be8bd157ecd4782f8307972190ae3175e29c4abb81baaf69a7c527df85"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 119180564,
+      "sha256": "5649a60495daf839faaedf5a7fce1889ecb89952bf209b31fdc0e4260667097c"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 125569096,
+      "sha256": "7fb7b8ed3ec0456ab9da47333b5bf75b318fc4264178b122ede889c18bc02b57"
+    },
+    {
+      "key": "toolchains/i586-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 168176592,
+      "sha256": "1197610d02f9e8d279168be31ec6bf863b4dfe55bbc3263891fc9e11f5d2b689"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 60529364,
+      "sha256": "7f33cc520e0990110bd792053d2b936770995142c1d8af23166a83234e1c047f"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 70075160,
+      "sha256": "57186447df8b8f6c077073b0b1c17346afe1928d8d01df5c2e5ff0d2579504a2"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 75504892,
+      "sha256": "dcae2c2636b1b05aa134f3c7710aa56491af6db09eee994587c44ed18b3749d9"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 106736364,
+      "sha256": "80e1ffa84a3bac4c474cca3d7c72c44511e560713082b8a55bccefa64e7b3a0c"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 66803040,
+      "sha256": "f98079ede55ad63714b9bfe31f28f3a5ee34b2b1959df5635ec9c03cbd61cc13"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 75540348,
+      "sha256": "df3c369180bdc5a6fc94b161b37277f48792a88484ea27b7341743e8e26ba2f3"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 83568248,
+      "sha256": "9979651f22ec4176a0fd8b3ab12325376ee8ca6c4fda0f7ac1ac53485c7348a9"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 115062992,
+      "sha256": "70e6e401206dbfdb324e7811c549105144ffd7156ba0b64ffc852f0a5d43ad3b"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 70285000,
+      "sha256": "20484a89acb3200f6a359f870d49b0a86302ac284d70589fbb991fda18616ea4"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 78955552,
+      "sha256": "1366f96a30047c0c355dab976667d1f3d8ce70eb7d50bf260ed182bfa3d1703d"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 88892344,
+      "sha256": "3258731a6ded98421c87b9d30535bc21fb08ae7db6ac340d842f049ba0a212ec"
+    },
+    {
+      "key": "toolchains/mipsel-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 121863772,
+      "sha256": "6c59b6bad655993482d4c7f9a07a83f95352035846e47c1c2cec219961aa4f6d"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 204871040,
+      "sha256": "4b26e6194f55689a2e638a31378527b7f33054e8914464c161a63079281142c9"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 214514100,
+      "sha256": "54480fb2d3a3ea12b3c621a69393554bf9e48c9d61ebed680f9ab9d93b655cf8"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 220937768,
+      "sha256": "10260369399d85485375f903a1d551c780f0d68e941df66e4ed66048bd2eee60"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 404344900,
+      "sha256": "1b9927c48101bb41de35ee903ef8eeaf24db5910bf954c25e370e8c4d34c0029"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 259540320,
+      "sha256": "05f3c5e7553bdaf278e324fd7180e16b5d6629f740e522bf1039c386a1166c38"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 264056160,
+      "sha256": "b873e6fefec576b764ff1d05d8702d6ddc475c2d0dc638eaf3a2020601665383"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 274022536,
+      "sha256": "6b5718350b1e0ddf629e69d50f521494df3eb529188e329e57f7fa25e782d693"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 494537948,
+      "sha256": "735e83f0405adddddc9e25ddf018f6a6c1af14404076516bc090f04b321c9b8d"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 252646828,
+      "sha256": "305b7e4a6042fdddb90f82a7178472f0696171ed9aabafc9eacfdf5483c75cde"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 256227356,
+      "sha256": "264a0b3adf5898b1d3ec122178d2db6e4b552b8f011f729f44a45be9166771cd"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 265747736,
+      "sha256": "b8bab32a70967f33dbd33a49fb71cf3a1acad787b6388703441a3c6eb13c2788"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 454376980,
+      "sha256": "3f5d2849af1c47344fa30ee2667757904fa9fc7d71645c7cce7839e96009c946"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 92038528,
+      "sha256": "bba12fb71de973e45c2fc1d7fc69d16cdfab9bdb84f299c85d7b43514888f0ee"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 99156136,
+      "sha256": "d93586cede9a0217a7ad017914a76398985d81bd5cd352a7a3dfafdaccd4aa1b"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 110611292,
+      "sha256": "f8e92da14c4f7975a9123e0ddbce913a04c9dcbe694a8c904a3ec7edce307f9b"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 154925700,
+      "sha256": "7941e330afd0c55ab93e2242aa0ef2ae0229baf78b33b311eaf20cfc855f05ee"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 99136484,
+      "sha256": "d86adbd62b1b2b95a80a5996b7143f6cb14d5bbfea6552a46ee900b885023688"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 106720112,
+      "sha256": "9fd524cc16771b2b28c9bd63fe09827ea5964b153da1e084bb7bd1b302486ea2"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 119260084,
+      "sha256": "0a1d2810ce796ea85d67220ae4f2ec7b5dc267a63de2c9efb2fa4da75d8901bc"
+    },
+    {
+      "key": "toolchains/riscv64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 163635976,
+      "sha256": "4a3a891e9023c12b0bfb4621ee1b61f047e2d8a7b1f09d669effb806bcc26bb9"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 103928344,
+      "sha256": "c07979c9e6166b90aa7fadcbd856b999d01b481257f551b20aebfb6811093ccf"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 106872452,
+      "sha256": "bedc0dc9099fc39d2fe9d81b822e06112c6c138052ad5d43c72824fac26a9a00"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 114816932,
+      "sha256": "45dbf454c4e5a98972152480a832616dabff06aac2d8efd1db4049fe37d6e43f"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-13.5.0-glibc-2.44-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 199705212,
+      "sha256": "9c9127a535a0dd035833eb91c5dbc0af9ef7d9601e4513bec32a48317da616ac"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 112120364,
+      "sha256": "db39c879901cc2270c4addca91da726314a30bc3b9ebac2d89cce8774819f957"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 118215168,
+      "sha256": "ea5cd0b62e6bcc39ead5a02fc7df7e30a1cb80f5f69eceba80aad2d4441fc82b"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 126664528,
+      "sha256": "60c9b743319b5634a0f2c6155c956e49adb3c76dad33d294099e8692e55730b1"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-15.3.0-glibc-2.44-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 212405988,
+      "sha256": "87e0d4a61191ff46296baf2b7268557974345bb80e6d6c8b7cca3fb9f638bb76"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 116976556,
+      "sha256": "59a444847ed5dfcfd9d3a831979cd00beea42e803be83704bbb1f30a8adee63b"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 121427988,
+      "sha256": "6834b71d9bba94f15fee82f63b6c4a21c121a85d225ac078c213d58e3b339769"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 131167500,
+      "sha256": "3367ad0bfe22c2943ffc530f24b7c63c87cf7264889b3bf2459350f8a856e169"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-gnu--gcc-16.2.0-glibc-2.44-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 221879004,
+      "sha256": "587ea1206710f2a4db39b7372242a0a9c259ac948eb41f2d82db2c45760684c4"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--darwin_arm.tar.xz",
+      "size": 73610508,
+      "sha256": "bbbff5105a2e9987fed29526dc1fe676bd07e70b2fecad94055da4422f7eb3ff"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_aarch64.tar.xz",
+      "size": 82659636,
+      "sha256": "9e01c589be37b4d13c56cd7b086d9afe5947cf74a68b92e1e9a07176497f219e"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--linux_x86_64.tar.xz",
+      "size": 90394848,
+      "sha256": "cc6753e42b0451edf6b47a12e05eead3374d8663cd370fd86eb7b037a72fceba"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-13.5.0-musl-1.2.6-linux-5.4.302--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 151625708,
+      "sha256": "5005eb85a8f7feb0db958328cdef08847bb516d776711a90c74ebfa537a0196d"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--darwin_arm.tar.xz",
+      "size": 82477796,
+      "sha256": "5b9f7583798d9076ebc23e3f75da4d2ad55a648a035f0d2b6f375ef455316af0"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_aarch64.tar.xz",
+      "size": 90091940,
+      "sha256": "d12fdd28e70d3b379bc7baf60e3e9df2efce703ce85d566e5b64d5ec9f0fb746"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--linux_x86_64.tar.xz",
+      "size": 102079304,
+      "sha256": "6af38c40d9dd727c3fb30639992b7f51468e880426ce871fa0f59293ddad12d2"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-15.3.0-musl-1.2.6-linux-6.1.189--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 166032060,
+      "sha256": "4c3450c1b65ff25848ca546e75f7328ff247cae95e1d6e66f25c6f18461c79de"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--darwin_arm.tar.xz",
+      "size": 86516820,
+      "sha256": "c2f1bf602605a41f74b1d5d3c696936ec091a8e91303c5d1a418b00965aad5af"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_aarch64.tar.xz",
+      "size": 94769344,
+      "sha256": "d16252ad6499f490b2af00d9b87d3bf6ad7386dfbbdb09c30c93e47db0f9c470"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--linux_x86_64.tar.xz",
+      "size": 104390168,
+      "sha256": "cae40537000398771efbf7c57be2ca2cd65055d6e6faee4ec3aeaa220e05327b"
+    },
+    {
+      "key": "toolchains/x86_64-nerves-linux-musl--gcc-16.2.0-musl-1.2.6-linux-6.12.112--2026.12.0--mingw_x86_64.tar.xz",
+      "size": 174388556,
+      "sha256": "2c797710be586a40e427b865738d8254c007b4f2a430a4bea534bc5d7b1093f5"
+    }
+  ]
+}

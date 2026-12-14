@@ -1,88 +1,26 @@
-# Top-level Makefile for Nerves Toolchains
-# This Makefile instantiates all toolchain packages from the template
+.PHONY: all generate artifacts check push-hex push-hex-docs
 
-.PHONY: all refresh_version_info generate clean check push-hex help
+all: generate
 
-# List of all toolchains
-TOOLCHAINS = \
-	nerves_toolchain_aarch64_nerves_linux_gnu \
-	nerves_toolchain_aarch64_nerves_linux_musl \
-	nerves_toolchain_armv5_nerves_linux_musleabi \
-	nerves_toolchain_armv6_nerves_linux_gnueabihf \
-	nerves_toolchain_armv7_nerves_linux_gnueabihf \
-	nerves_toolchain_armv7_nerves_linux_musleabihf \
-	nerves_toolchain_i586_nerves_linux_gnu \
-	nerves_toolchain_mipsel_nerves_linux_musl \
-	nerves_toolchain_riscv64_nerves_linux_gnu \
-	nerves_toolchain_riscv64_nerves_linux_musl \
-	nerves_toolchain_x86_64_nerves_linux_gnu \
-	nerves_toolchain_x86_64_nerves_linux_musl
-
-all: refresh_version_info generate
-
-refresh_version_info:
-	@elixir update_toolchain_versions.exs
-
-# Generate all toolchain packages from template
 generate:
-	@elixir generate_toolchains.exs
+	elixir generate_toolchains.exs
 
-build-armv7-gnu: generate
-	bash nerves_toolchain_armv7_nerves_linux_gnueabihf/build.sh $(PWD)/o/nerves_toolchain_armv7_nerves_linux_gnueabihf $(PWD)
+artifacts:
+	bash download_artifacts.sh
 
-build-riscv64-musl: generate
-	bash nerves_toolchain_riscv64_nerves_linux_musl/build.sh $(PWD)/o/nerves_toolchain_riscv64_nerves_linux_musl $(PWD)
-
-clean:
-	@for tc in $(TOOLCHAINS); do \
-		echo "Cleaning $$tc..."; \
-		rm -rf $$tc/; \
-	done
-
-# Run package checks on all toolchain packages
-check:
-	@for tc in $(TOOLCHAINS); do \
+check: generate
+	mix format --check-formatted
+	@set -e; for tc in nerves_toolchain_*/; do \
 		echo "Checking $$tc..."; \
-		cd $$tc && mix deps.get && mix compile && mix docs && mix hex.build && cd ..; \
+		(cd "$$tc" && mix deps.get && mix compile && mix docs && mix hex.build); \
 	done
 
-# Push all toolchain packages to hex.pm
-push-hex:
-	@for tc in $(TOOLCHAINS); do \
-		echo "Generating docs for $$tc..."; \
-		cd $$tc && mix deps.get && mix docs && cd ..; \
-	done; \
-	for tc in $(TOOLCHAINS); do \
-		echo "Pushing $$tc to hex..."; \
-		cd $$tc && mix hex.publish --yes && cd ..; \
+push-hex: check
+	@set -e; for tc in nerves_toolchain_*/; do \
+		(cd "$$tc" && mix hex.publish --yes); \
 	done
 
-push-hex-docs:
-	@for tc in $(TOOLCHAINS); do \
-		echo "Generating docs for $$tc..."; \
-		cd $$tc && mix deps.get && mix docs && cd ..; \
-	done; \
-	for tc in $(TOOLCHAINS); do \
-		echo "Publishing hex docs for $$tc..."; \
-		cd $$tc && mix hex.publish docs --yes && cd ..; \
-	done \
-
-# Help target
-help:
-	@echo "Nerves Toolchains Makefile"
-	@echo ""
-	@echo "Targets:"
-	@echo "  all (default)      - Generate all toolchain packages from template"
-	@echo "  build-armv7-gnu    - Manually build an armv7 toolchain by directly calling its build.sh script"
-	@echo "  build-riscv64-musl - Manually build a riscv64 toolchain one by directly calling its build.sh script"
-	@echo "  generate           - Generate all toolchain packages from template"
-	@echo "  clean              - Remove generated files from all toolchains (use with caution)"
-	@echo "  check              - Run mix checks on all generated toolchain packages"
-	@echo "  push-hex           - Push all toolchain packages to hex.pm"
-	@echo "  push-hex-docs      - Update toolchain docs on hex.pm"
-	@echo "  help               - Show this help message"
-	@echo ""
-	@echo "Toolchains:"
-	@for tc in $(TOOLCHAINS); do \
-		echo "  - $$tc"; \
+push-hex-docs: generate
+	@set -e; for tc in nerves_toolchain_*/; do \
+		(cd "$$tc" && mix deps.get && mix hex.publish docs --yes); \
 	done
