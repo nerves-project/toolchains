@@ -12,18 +12,18 @@ defmodule <%= @module_name %> do
 
   def build_path_link(_pkg) do
     # Unused since never built via Nerves tooling
-    "Run build.sh directly"
+    "This package only supports prebuilt toolchains"
   end
 
   def build(_pkg, _toolchain, _opts) do
-    {:error, "Run build.sh directly"}
+    {:error, "This package only supports prebuilt toolchains"}
   end
 
   def archive(_pkg, _toolchain, _opts) do
-    {:error, "Run build.sh directly"}
+    {:error, "This package only supports prebuilt toolchains"}
   end
 
   def clean(_pkg) do
-    {:error, "Run build.sh directly"}
+    {:error, "This package only supports prebuilt toolchains"}
   end
 end

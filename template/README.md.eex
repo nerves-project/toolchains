@@ -2,54 +2,35 @@
 
 [![Hex version](https://img.shields.io/hexpm/v/<%= @app_name %>.svg "Hex version")](https://hex.pm/packages/<%= @app_name %>)
 
-This is a Nerves toolchain package.
-
-If you're just trying to use Nerves (i.e., not adding support for a new
-hardware device), you don't need to use this directly. In fact, even if you're
-developing for a new board, we may already have a cross-compiler available.
-
-This project's purpose is to contain the information for hex.pm so that Nerves
-cross-compilers can be referenced in `mix`. See
-[nerves-project/toolchains](https://github.com/nerves-project/toolchains) for
-the scripts used to generate the actual cross-compiler.
+This package lets Nerves download a prebuilt cross-compiler for
+`<%= @target %>`. If you are not developing a Nerves system, you
+do not need to add this dependency yourself.
 
 ## Using this toolchain in a Nerves system
 
-Add this toolchain to your Nerves system project's `deps` in `mix.exs`:
+Add the toolchain to your system project's `deps` in `mix.exs`:
 
 ```elixir
-{:<%= @app_name %>, "~> <toolchain version>", runtime: false}
+{:<%= @app_name %>, "~> <%= @version %>", runtime: false}
 ```
 
-Then update `nerves_defconfig` to use the release artifact for this toolchain.
-The easiest way is to copy the external toolchain settings from this package's
-`defconfig`. In addition to pointing `BR2_TOOLCHAIN_EXTERNAL_URL` at the
-release archive for your host and setting the custom prefix, make sure the
-kernel headers, libc, and language/runtime options match:
+In your system's Buildroot configuration, use `<%= @target %>` as
+the external toolchain prefix and match its libc and Linux headers:
 
-```make
-BR2_TOOLCHAIN_EXTERNAL=y
-BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
-BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/nerves-project/toolchains/releases/download/<tag>/<artifact>"
-BR2_TOOLCHAIN_EXTERNAL_CUSTOM_PREFIX="<%= @target_display %>"
-BR2_TOOLCHAIN_EXTERNAL_HEADERS_<%= @linux_headers_series %>=y
-BR2_TOOLCHAIN_EXTERNAL_CUSTOM_<%= @libc_type %>=y
-# BR2_TOOLCHAIN_EXTERNAL_INET_RPC is not set
-BR2_TOOLCHAIN_EXTERNAL_CXX=y
-BR2_TOOLCHAIN_EXTERNAL_FORTRAN=y
-BR2_TOOLCHAIN_EXTERNAL_OPENMP=y
-```
+| Component | Version |
+| --- | --- |
+| GCC | <%= @gcc %> |
+| <%= @libc %> | <%= @libc_version %> |
+| Linux headers | <%= @headers %> |
 
-<%= if @included_components != [] do %>
-## Included tool versions and licenses
+Nerves selects the archive for the build host automatically. For manual
+downloads, SHA256 sums are included in `checksums.exs`.
 
-These versions come from the resolved crosstool-NG configuration for this
-toolchain. License values are upstream SPDX license identifiers for the
-included components.
-
-| Component | Version | License |
-| --- | --- | --- |
-<%= for {component, version, license} <- @included_components do %>| <%= component %> | <%= version %> | `<%= license %>` |
+| Build host | Download |
+| --- | --- |
+<%= for archive <- @archives do %>| `<%= archive.host %>` | [Archive](https://github.com/nerves-project/toolchains/releases/download/v<%= @version %>/<%= archive.filename %>) |
 <% end %>
-<% end %>
+These archives are built by
+[nerves-project/toolchain_builder](https://github.com/nerves-project/toolchain_builder).
+They are published here under the filenames that legacy Nerves expects,
+without changing their contents.

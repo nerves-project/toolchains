@@ -1,224 +1,187 @@
 #!/usr/bin/env elixir
 
-# Generator script to create toolchain packages from template
-# This embeds the nerves_toolchain_ctng code directly into each package
-
 defmodule ToolchainGenerator do
-  @moduledoc """
-  Generates toolchain packages from template using EEx
-  """
+  @moduledoc false
 
-  @toolchain_config_path Path.expand("toolchain_config.exs")
-  @version_metadata_path Path.expand("configs/toolchain_versions.exs")
-  @component_licenses %{
-    "GCC" => "GPL-3.0-or-later",
-    "binutils" => "GPL-3.0-or-later",
-    "Linux headers" => "GPL-2.0-only WITH Linux-syscall-note",
-    "glibc" => "LGPL-2.1-or-later",
-    "musl" => "MIT",
-    "GDB" => "GPL-3.0-or-later",
-    "expat" => "MIT",
-    "gettext" => "GPL-3.0-or-later",
-    "GMP" => "LGPL-3.0-or-later OR GPL-2.0-or-later",
-    "ISL" => "MIT",
-    "libiconv" => "LGPL-2.1-or-later",
-    "MPC" => "LGPL-3.0-or-later",
-    "MPFR" => "LGPL-3.0-or-later",
-    "ncurses" => "MIT",
-    "zlib" => "Zlib",
-    "bison" => "GPL-3.0-or-later",
-    "m4" => "GPL-3.0-or-later"
-  }
+  @required_hosts ~w(darwin_arm linux_aarch64 linux_x86_64)
+  @legacy_hosts %{"mingw_x86_64" => "win_x86_64"}
 
-  # Toolchain configuration
-  @toolchains [
-    :aarch64_nerves_linux_gnu,
-    :aarch64_nerves_linux_musl,
-    :armv5_nerves_linux_musleabi,
-    :armv6_nerves_linux_gnueabihf,
-    :armv7_nerves_linux_gnueabihf,
-    :armv7_nerves_linux_musleabihf,
-    :i586_nerves_linux_gnu,
-    :mipsel_nerves_linux_musl,
-    :riscv64_nerves_linux_gnu,
-    :riscv64_nerves_linux_musl,
-    :x86_64_nerves_linux_gnu,
-    :x86_64_nerves_linux_musl
-  ]
+  def run(args) do
+    version = "VERSION" |> File.read!() |> String.trim()
+    packages = load_packages!(version)
 
-  def run do
-    IO.puts("Generating toolchain packages from template...")
+    case args do
+      [] ->
+        Enum.each(packages, &generate_package(&1, version))
 
-    toolchain_config = load_toolchain_config!()
-    version_metadata = load_version_metadata()
+      ["--artifacts" | targets] ->
+        packages
+        |> select_packages(targets)
+        |> Enum.each(fn package ->
+          generate_package(package, version)
 
-    Enum.each(@toolchains, &generate_toolchain(&1, toolchain_config, version_metadata))
+          {checksums, _} = Code.eval_file(Path.join(package.app_name, "checksums.exs"))
 
-    IO.puts("\nGenerated #{length(@toolchains)} toolchain packages")
-  end
+          for %{url: url, filename: filename} <- package.archives do
+            download_archive!(
+              url,
+              Path.join(package.app_name, filename),
+              Map.fetch!(checksums, filename)
+            )
+          end
+        end)
 
-  defp generate_toolchain(target_tuple, toolchain_config, version_metadata) when is_atom(target_tuple) do
-    app_name = "nerves_toolchain_#{target_tuple}"
-    target_dir = Path.expand(app_name)
-    config_dir = "configs/#{app_name}"
-    versions = Map.get(version_metadata, app_name, [])
-
-    IO.puts("Generating #{target_dir}...")
-
-    # Create directory if it doesn't exist
-    File.mkdir_p!(target_dir)
-
-    # Copy essential files from configs directory
-    copy_config_files(config_dir, target_dir)
-
-    # Prepare bindings for EEx templates
-    module_name = target_tuple_to_module_name(target_tuple)
-    target_display = target_tuple |> to_string() |> String.replace("_", "-")
-    included_components = build_included_components(versions)
-    package_licenses_list = format_string_list(build_package_licenses(included_components))
-    external_toolchain_settings = build_external_toolchain_settings!(versions)
-
-    bindings = [
-      module_name: module_name,
-      app_name: app_name,
-      target_tuple: target_tuple,
-      target_display: target_display,
-      ctng_tag: Map.fetch!(toolchain_config, :ctng_tag),
-      included_components: included_components,
-      package_licenses_list: package_licenses_list,
-      linux_headers_series: external_toolchain_settings.linux_headers_series,
-      libc_type: external_toolchain_settings.libc_type
-    ]
-
-    template_dir = Path.expand("template")
-
-    template_files = Path.wildcard(Path.join(template_dir, "**"), match_dot: true)
-
-    pairs =
-      Enum.map(template_files, fn path ->
-        {path, String.replace_prefix(path, template_dir, target_dir)}
-      end)
-
-    Enum.each(pairs, &process_files(&1, bindings))
-  end
-
-  defp copy_config_files(config_dir, target_dir) do
-    if File.dir?(config_dir) do
-      File.ls!(config_dir)
-      |> Enum.each(fn file ->
-        File.cp!(Path.join(config_dir, file), Path.join(target_dir, file))
-      end)
+      _ ->
+        raise "Usage: elixir generate_toolchains.exs [--artifacts [TARGET ...]]"
     end
   end
 
-  defp target_tuple_to_module_name(target_tuple) do
-    target_tuple
-    |> to_string()
-    |> String.split("_")
-    |> Enum.map(&String.capitalize/1)
-    |> Enum.join()
-    |> then(&"NervesToolchain#{&1}")
-  end
+  defp load_packages!(version) do
+    %{"schema_version" => 1, "base_url" => base_url, "toolchains" => entries} =
+      "toolchains.json" |> File.read!() |> JSON.decode!()
 
-  defp process_files({from_path, to_path}, bindings) do
-    expanded_to_path = expand_output_path(to_path, bindings)
+    {config, _} = Code.eval_file("toolchain_config.exs")
+    targets = Enum.map(config, &elem(&1, 0))
 
-    cond do
-      String.ends_with?(from_path, ".eex") ->
-        output_path = String.replace_suffix(expanded_to_path, ".eex", "")
-        content = EEx.eval_file(from_path, assigns: bindings)
-        File.write!(output_path, content)
+    if targets != Enum.uniq(targets), do: raise("Duplicate targets in toolchain_config.exs")
 
-      File.dir?(from_path) ->
-        File.mkdir_p!(expanded_to_path)
+    Enum.map(config, fn {target, gcc, release} ->
+      target_tuple = String.replace(target, "-", "_")
+      app_name = "nerves_toolchain_#{target_tuple}"
 
-      true ->
-        File.cp!(from_path, expanded_to_path)
-    end
-  end
+      module_name =
+        "NervesToolchain" <> Enum.map_join(String.split(target, "-"), &String.capitalize/1)
 
-  defp expand_output_path(path, bindings) do
-    String.replace(path, "package_name", Keyword.fetch!(bindings, :app_name))
-  end
+      matches =
+        for %{"key" => key, "sha256" => sha256} <- entries,
+            basename = Path.basename(key),
+            [^target, components, ^release, host_archive] <- [String.split(basename, "--")],
+            String.starts_with?(components, "gcc-#{gcc}-") do
+          {components, basename, host_archive, sha256}
+        end
 
-  defp build_included_components(versions) do
-    Enum.map(versions, fn {component, version} ->
-      {component, version, component_license!(component)}
+      selection = "#{target}, GCC #{gcc}, builder release #{release}"
+
+      components =
+        case matches |> Enum.map(&elem(&1, 0)) |> Enum.uniq() do
+          [components] -> components
+          [] -> raise "No archives in toolchains.json for #{selection}"
+          _ -> raise "Conflicting component versions in toolchains.json for #{selection}"
+        end
+
+      [_, ^gcc, libc, libc_version, headers] =
+        Regex.run(~r/^gcc-([\d.]+)-(glibc|musl)-([\d.]+)-linux-([\d.]+)$/, components)
+
+      toolchain_source = "#{target}--#{components}--#{release}--\n"
+
+      # Match the Nerves v1 checksum for ["TOOLCHAIN_SOURCE"].
+      fingerprint =
+        :crypto.hash(:sha256, :crypto.hash(:sha256, toolchain_source))
+        |> Base.encode16()
+        |> binary_part(0, 7)
+
+      archives =
+        Enum.map(matches, fn {_, basename, host_archive, sha256} ->
+          host = String.replace_suffix(host_archive, ".tar.xz", "")
+
+          unless String.ends_with?(host_archive, ".tar.xz") and
+                   host in (@required_hosts ++ ~w(darwin_x86_64 mingw_x86_64)) and
+                   Regex.match?(~r/\A[0-9a-f]{64}\z/, sha256) do
+            raise "Invalid archive name, host, or SHA256 for #{basename}"
+          end
+
+          legacy_host = Map.get(@legacy_hosts, host, host)
+
+          %{
+            host: host,
+            url: URI.merge(base_url, basename) |> URI.to_string(),
+            filename: "#{app_name}-#{legacy_host}-#{version}-#{fingerprint}.tar.xz",
+            sha256: sha256
+          }
+        end)
+
+      hosts = Enum.map(archives, & &1.host)
+
+      if hosts != Enum.uniq(hosts) or @required_hosts -- hosts != [] do
+        raise "Missing or duplicate hosts for #{selection}: #{Enum.join(hosts, ", ")}"
+      end
+
+      %{
+        target: target,
+        target_tuple: target_tuple,
+        app_name: app_name,
+        module_name: module_name,
+        toolchain_source: toolchain_source,
+        archives: Enum.sort_by(archives, & &1.filename),
+        gcc: gcc,
+        libc: libc,
+        libc_version: libc_version,
+        headers: headers
+      }
     end)
   end
 
-  defp build_external_toolchain_settings!(versions) do
-    versions_by_component = Map.new(versions)
+  defp generate_package(package, version) do
+    dir = package.app_name
+    File.mkdir_p!(Path.join(dir, "lib"))
+    File.cp!("template/LICENSE", Path.join(dir, "LICENSE"))
+    File.write!(Path.join(dir, "TOOLCHAIN_SOURCE"), package.toolchain_source)
 
-    %{
-      linux_headers_series: linux_headers_series!(versions_by_component),
-      libc_type: libc_type!(versions_by_component)
-    }
-  end
+    assigns = Map.put(package, :version, version)
 
-  defp linux_headers_series!(versions_by_component) do
-    versions_by_component
-    |> Map.fetch!("Linux headers")
-    |> String.split(".")
-    |> Enum.take(2)
-    |> case do
-      [major, minor] -> "#{major}_#{minor}"
-      _ -> raise "expected Linux headers version to include major and minor numbers"
+    for {template, output} <- [
+          {"mix.exs", "mix.exs"},
+          {"README.md", "README.md"},
+          {"lib/package_name.ex", "lib/#{dir}.ex"}
+        ] do
+      content = EEx.eval_file("template/#{template}.eex", assigns: assigns)
+      File.write!(Path.join(dir, output), content)
     end
+
+    checksums = Map.new(package.archives, &{&1.filename, &1.sha256})
+
+    formatted =
+      checksums
+      |> inspect(pretty: true, limit: :infinity, width: 98)
+      |> Code.format_string!()
+
+    File.write!(Path.join(dir, "checksums.exs"), [formatted, "\n"])
+    IO.puts("Generated #{dir}")
   end
 
-  defp libc_type!(versions_by_component) do
-    cond do
-      Map.has_key?(versions_by_component, "glibc") -> "GLIBC"
-      Map.has_key?(versions_by_component, "musl") -> "MUSL"
-      true -> raise "expected glibc or musl in toolchain version metadata"
-    end
+  defp select_packages(packages, []), do: packages
+
+  defp select_packages(packages, targets) do
+    Enum.map(Enum.uniq(targets), fn target ->
+      Enum.find(packages, &(&1.target == target)) || raise "Unknown target: #{target}"
+    end)
   end
 
-  defp build_package_licenses(included_components) do
-    included_components
-    |> Enum.map(&elem(&1, 2))
-    |> Enum.map(&package_license/1)
-    |> Enum.uniq()
-  end
+  defp download_archive!(url, path, sha256) do
+    unless File.regular?(path) and file_sha256(path) == sha256 do
+      temporary = path <> ".part"
 
-  defp package_license("GPL-2.0-only WITH Linux-syscall-note"), do: "GPL-2.0-only"
-  defp package_license("LGPL-3.0-or-later OR GPL-2.0-or-later"), do: "LGPL-3.0-or-later"
-  defp package_license(license), do: license
-
-  defp component_license!(component) do
-    Map.fetch!(@component_licenses, component)
-  end
-
-  defp format_string_list(values) do
-    values
-    |> Enum.map(&inspect/1)
-    |> Enum.join(",\n      ")
-  end
-
-  defp load_version_metadata do
-    if File.exists?(@version_metadata_path) do
-      {metadata, _bindings} = Code.eval_file(@version_metadata_path)
-
-      if is_map(metadata) do
-        metadata
-      else
-        %{}
+      try do
+        args = ["--fail", "--silent", "--show-error", "--location", "--retry", "3"]
+        {_, status} = System.cmd("curl", args ++ ["--output", temporary, url])
+        if status != 0, do: raise("curl failed (#{status}): #{url}")
+        if file_sha256(temporary) != sha256, do: raise("Archive SHA256 mismatch: #{url}")
+        File.rename!(temporary, path)
+      after
+        File.rm(temporary)
       end
-    else
-      %{}
     end
+
+    IO.puts(path)
   end
 
-  defp load_toolchain_config! do
-    {config, _bindings} = Code.eval_file(@toolchain_config_path)
-
-    if is_map(config) and is_binary(Map.get(config, :ctng_tag)) do
-      config
-    else
-      raise "toolchain_config.exs must return a map with a :ctng_tag string"
-    end
+  defp file_sha256(path) do
+    path
+    |> File.stream!(1_048_576)
+    |> Enum.reduce(:crypto.hash_init(:sha256), &:crypto.hash_update(&2, &1))
+    |> :crypto.hash_final()
+    |> Base.encode16(case: :lower)
   end
 end
 
-ToolchainGenerator.run()
+ToolchainGenerator.run(System.argv())
